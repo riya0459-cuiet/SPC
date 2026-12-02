@@ -1,19 +1,25 @@
 #include <stdio.h>
-#include <math.h>
 int main(void)
 {
-double u, a, t, s, b, c, p;
-printf("Enter u, a, t, b, c, p: ");
-if (scanf("%lf %lf %lf %lf %lf %lf", &u, &a, &t, &b, &c, &p) != 6)
-return 1;
-double V = u + a * t;
-double S = u * t + 0.5 * a * t * t;
-double T = 2 * a + sqrt(b) + 9 * c;
-double H = sqrt(b * b + p * p);
-printf("V = %.2f\n", V);
-printf("S = %.2f\n", S);
-if (b >= 0) printf("T = %.2f\n", T);
-else printf("T cannot be evaluated: b must be non-negative.\n");
-printf("H = %.2f\n", H);
+int marks;
+char grade;
+printf("Enter marks (0-100): ");
+scanf("%d", &marks);
+if (marks < 0 || marks > 100) {
+printf("Invalid marks\n");
+return 0;
+} else if (marks >= 90) grade = 'A';
+else if (marks >= 80) grade = 'B';
+else if (marks >= 70) grade = 'C';
+else if (marks >= 60) grade = 'D';
+else grade = 'F';
+printf("Grade: %c\n", grade);
+switch (grade) {
+case 'A': printf("Excellent\n"); break;
+case 'B': printf("Very Good\n"); break;
+case 'C': printf("Good\n"); break;
+case 'D': printf("Needs Improvement\n"); break;
+default: printf("Fail\n");
+}
 return 0;
 }
